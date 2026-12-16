@@ -1,0 +1,15 @@
+backend/vendor/
+frontend/node_modules/
+frontend/dist/
+backend/.env
+backend/.env.backup
+backend/database/database.sqlite
+backend/storage/*.key
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/logs/*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
