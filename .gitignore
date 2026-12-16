@@ -13,3 +13,6 @@ backend/storage/logs/*.log
 Thumbs.db
 .idea/
 .vscode/
+
+.vercel/
+frontend/.vercel/

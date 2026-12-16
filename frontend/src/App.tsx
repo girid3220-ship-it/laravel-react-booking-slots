@@ -50,7 +50,14 @@ interface BookingItem {
   service?: ServiceItem;
 }
 
+import { handleDemoApi } from "./demoApi";
+
 const TOKEN_KEY = "slotsync_token";
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
+
+if (DEMO_MODE && !localStorage.getItem(TOKEN_KEY)) {
+  localStorage.setItem(TOKEN_KEY, "slotsync-demo-customer");
+}
 
 function todayIso(): string {
   const d = new Date();
@@ -62,6 +69,7 @@ async function apiJson<T>(
   options: RequestInit = {},
   token?: string | null
 ): Promise<T> {
+  if (DEMO_MODE) return handleDemoApi<T>(path, options);
   const headers = new Headers(options.headers || {});
   headers.set("Accept", "application/json");
   if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
